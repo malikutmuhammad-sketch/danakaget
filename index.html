@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#064034" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dana Kaget" />
+  <title>Dana Kaget — Dompet Digital</title>
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-stage">
+    <div class="phone-shell" id="appShell">
+      <!-- Mobile Status Strip -->
+      <div class="device-strip">
+        <span id="deviceClock">10:30</span>
+        <div class="device-indicators">
+          <svg width="13" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="7" width="2.5" height="4" rx="0.8"/><rect x="5" y="5" width="2.5" height="6" rx="0.8"/><rect x="9" y="3" width="2.5" height="8" rx="0.8"/><rect x="13" y="1" width="2.5" height="10" rx="0.8"/></svg>
+          <svg width="13" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.7 5.7 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+          <svg width="18" height="11" viewBox="0 0 22 12" fill="none"><rect x="1" y="1.5" width="17" height="9" rx="2.2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><path d="M19.5 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+
+      <!-- Top Brand Bar -->
+      <header class="status-bar">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="14" rx="4" stroke="#F4B740" stroke-width="2"/>
+              <path d="M4 7l8 6 8-6" stroke="#F4B740" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="13" r="2.2" fill="#F4B740"/>
+            </svg>
+          </div>
+          <div class="brand-text-wrap">
+            <span class="brand-title">Dana Kaget</span>
+            <span class="brand-sub">Dompet &amp; Transaksi</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="btnInstallApp" title="Pasang di HP" aria-label="Pasang di HP">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/><path d="M12 7v5"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg>
+          </button>
+          <button class="icon-btn" id="btnToggleTheme" title="Ubah Tema" aria-label="Ubah Tema">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" id="btnNotif" title="Notifikasi" aria-label="Notifikasi">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"></div>
+
+      <!-- Main Scroll Area -->
+      <main class="main-content" id="mainScroll">
+        <!-- 1. BERANDA -->
+        <section class="tab-view active" id="tab-beranda">
+          <div class="hero-header">
+            <div class="balance-card">
+              <svg class="card-guilloche" viewBox="0 0 160 160" fill="none">
+                <circle cx="90" cy="70" r="64" stroke="white" stroke-width="1.2"/>
+                <circle cx="90" cy="70" r="48" stroke="white" stroke-width="1.2"/>
+                <circle cx="90" cy="70" r="32" stroke="white" stroke-width="1.2"/>
+                <circle cx="90" cy="70" r="16" stroke="white" stroke-width="1.2"/>
+              </svg>
+              <div class="balance-top">
+                <div class="balance-label">
+                  <span>Saldo Utama</span>
+                  <button class="eye-btn" id="btnToggleBalance" aria-label="Sembunyikan atau tampilkan saldo">
+                    <svg id="eyeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span class="tier-pill" id="homeGreeting">Halo, Malik</span>
+              </div>
+              <div class="balance-amount" id="homeBalance">Rp 2.450.000</div>
+              <div class="quick-actions">
+                <button class="qa-btn" data-action="topup">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                  <span>Isi Saldo</span>
+                </button>
+                <button class="qa-btn" data-action="kirim">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  <span>Kirim</span>
+                </button>
+                <button class="qa-btn" data-action="minta">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M17 17H7V7"/></svg>
+                  <span>Minta</span>
+                </button>
+                <button class="qa-btn highlight" data-action="buat-kaget">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 8l9 6 9-6"/></svg>
+                  <span>Kaget</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amplop Dana Kaget -->
+          <div class="section">
+            <div class="kaget-banner">
+              <div class="kaget-left">
+                <div class="kaget-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 8l10 6 10-6"/><path d="M12 14v6"/></svg>
+                </div>
+                <div class="kaget-banner-text">
+                  <h3>Amplop Dana Kaget</h3>
+                  <p>Bagikan saldo lewat link unik atau klaim amplop harian.</p>
+                </div>
+              </div>
+              <div class="kaget-cta-group">
+                <button class="btn-accent-sm" data-action="klaim-kaget">Klaim</button>
+                <button class="btn-ghost-sm" data-action="buat-kaget">Buat Link</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layanan Transaksi -->
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Layanan &amp; Tagihan</h3>
+              <button class="link-btn" id="btnAllServices">Lihat Semua</button>
+            </div>
+            <div class="card">
+              <div class="services-grid">
+                <button class="service-item" data-service="Pulsa & Data">
+                  <div class="service-icon emerald">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  </div>
+                  <span>Pulsa &amp; Data</span>
+                </button>
+                <button class="service-item" data-service="Listrik PLN">
+                  <div class="service-icon warm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <span>Listrik PLN</span>
+                </button>
+                <button class="service-item" data-service="Transfer Bank">
+                  <div class="service-icon emerald">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M5 10v8"/><path d="M9 10v8"/><path d="M15 10v8"/><path d="M19 10v8"/><path d="M3 20h18"/><polygon points="12 3 2 10 22 10"/></svg>
+                  </div>
+                  <span>Transfer Bank</span>
+                </button>
+                <button class="service-item" data-service="Air PDAM">
+                  <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  </div>
+                  <span>Air PDAM</span>
+                </button>
+                <button class="service-item" data-service="Voucher Game">
+                  <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+                  </div>
+                  <span>Game</span>
+                </button>
+                <button class="service-item" data-service="BPJS Kesehatan">
+                  <div class="service-icon warm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+                  </div>
+                  <span>BPJS</span>
+                </button>
+                <button class="service-item" data-service="Internet & TV">
+                  <div class="service-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                  </div>
+                  <span>Internet</span>
+                </button>
+                <button class="service-item" data-service="Emas & Tabungan">
+                  <div class="service-icon warm">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 1.5 5 4a2.5 2.5 0 0 1-5 0"/><path d="M12 6.5v11"/></svg>
+                  </div>
+                  <span>Emas</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info & Promo -->
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Penawaran Untukmu</h3>
+            </div>
+            <div class="promo-scroll">
+              <div class="promo-card promo-1" data-action="klaim-kaget">
+                <span class="promo-tag">DANA KAGET</span>
+                <div>
+                  <h4>Amplop Kejutan Harian</h4>
+                  <p>Klaim saldo acak hingga Rp 50.000 langsung masuk saldo</p>
+                </div>
+              </div>
+              <div class="promo-card promo-2" data-switch="qr">
+                <span class="promo-tag">QRIS MERCHANT</span>
+                <div>
+                  <h4>Potongan Rp 5.000 via QRIS</h4>
+                  <p>Berlaku untuk transaksi minimal Rp 25.000</p>
+                </div>
+              </div>
+              <div class="promo-card promo-3" data-service="Listrik PLN">
+                <span class="promo-tag">TAGIHAN PLN</span>
+                <div>
+                  <h4>Bebas Biaya Admin Token</h4>
+                  <p>Beli token listrik PLN lebih hemat dari saldo utama</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transaksi Terbaru -->
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Mutasi Terakhir</h3>
+              <button class="link-btn" data-switch="aktivitas">Semua Mutasi</button>
+            </div>
+            <div class="tx-list" id="homeRecentTx"></div>
+          </div>
+        </section>
+
+        <!-- 2. AKTIVITAS -->
+        <section class="tab-view" id="tab-aktivitas">
+          <div class="page-header">
+            <h2>Aktivitas</h2>
+            <p>Catatan lengkap seluruh pemasukan dan pengeluaranmu</p>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="txSearchInput" placeholder="Cari transaksi, merchant, atau ID..." />
+            </div>
+            <div class="chip-row" id="txFilterChips">
+              <button class="chip active" data-filter="all">Semua</button>
+              <button class="chip" data-filter="in">Pemasukan</button>
+              <button class="chip" data-filter="out">Pengeluaran</button>
+              <button class="chip" data-filter="kaget">Dana Kaget</button>
+              <button class="chip" data-filter="qris">QRIS</button>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="summary-pair">
+              <div class="summary-box">
+                <span>Uang Masuk</span>
+                <strong class="in mono" id="sumIncome">Rp 0</strong>
+              </div>
+              <div class="summary-box">
+                <span>Uang Keluar</span>
+                <strong class="out mono" id="sumExpense">Rp 0</strong>
+              </div>
+            </div>
+            <div id="activityListContainer"></div>
+          </div>
+        </section>
+
+        <!-- 3. QR -->
+        <section class="tab-view" id="tab-qr">
+          <div class="page-header">
+            <h2>QRIS &amp; Kode Bayar</h2>
+            <p>Bayar instan di kasir atau tampilkan kode untuk terima saldo</p>
+            <div class="qr-segment">
+              <button class="qr-seg-btn active" data-qr-mode="scan">Pindai QRIS</button>
+              <button class="qr-seg-btn" data-qr-mode="myqr">QR &amp; Kode Saya</button>
+            </div>
+          </div>
+
+          <div class="section" id="qrScanPanel">
+            <div class="scanner-box">
+              <p style="font-size:12px; color:rgba(255,255,255,0.78);">Arahkan bingkai ke QRIS merchant atau kode Dana Kaget</p>
+              <div class="scanner-viewport">
+                <div class="corner c-tl"></div>
+                <div class="corner c-tr"></div>
+                <div class="corner c-bl"></div>
+                <div class="corner c-br"></div>
+                <div class="scan-laser"></div>
+                <div style="opacity:0.42; font-size:11.5px; display:flex; flex-direction:column; align-items:center; gap:6px;">
+                  <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/></svg>
+                  <span>Kamera Siap Memindai</span>
+                </div>
+              </div>
+              <div class="scanner-controls">
+                <button class="btn-dark-pill" id="btnFlashToggle">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span id="flashLabel">Lampu: Mati</span>
+                </button>
+                <button class="btn-dark-pill" id="btnQrFromGallery">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  <span>Dari Galeri</span>
+                </button>
+              </div>
+              <div style="font-size:11px; color:rgba(255,255,255,0.65); margin-bottom:6px;">Uji Coba Pemindaian</div>
+              <div class="sim-qr-actions">
+                <button class="btn-light-sm" id="btnSimQrisPay">Bayar Merchant QRIS</button>
+                <button class="btn-light-sm" data-action="klaim-kaget">Scan Dana Kaget</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section" id="qrMyPanel" style="display:none;">
+            <div class="my-qr-card">
+              <div style="font-weight:800; font-size:15px;" id="myQrName">Malik Thohir</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="myQrPhone">0812-3456-7890 • DK-884920</div>
+              <div class="qr-canvas-wrap">
+                <canvas id="qrCanvas" width="180" height="180"></canvas>
+              </div>
+              <div style="font-size:12px; color:var(--text-muted);">Pindai kode QR di atas untuk mengirim saldo langsung ke akun ini</div>
+              <div class="pay-code-box">
+                <div style="text-align:left;">
+                  <div style="font-size:10.5px; color:var(--text-muted);">Kode Bayar Gerai (Berlaku <span id="payCodeTimer">04:59</span>)</div>
+                  <strong class="mono" style="font-size:15.5px; letter-spacing:1.2px;" id="payCodeText">8890 4219 7731</strong>
+                </div>
+                <button class="btn-ghost-sm" id="btnRefreshPayCode">Perbarui</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DOMPET -->
+        <section class="tab-view" id="tab-dompet">
+          <div class="page-header">
+            <h2>Dompet</h2>
+            <p>Kelola rekening terhubung, kantong target, dan voucher</p>
+          </div>
+
+          <div class="section">
+            <div class="wallet-hero">
+              <div style="font-size:11.5px; opacity:0.78;">Total Aset Tersimpan</div>
+              <div class="mono" style="font-size:24px; font-weight:800; margin-top:4px;" id="walletTotalWealth">Rp 2.450.000</div>
+              <div class="wallet-breakdown">
+                <div class="wb-item">
+                  <span>Saldo Utama</span>
+                  <strong class="mono" id="wbMain">Rp 2.450.000</strong>
+                </div>
+                <div class="wb-item">
+                  <span>Tabungan Target</span>
+                  <strong class="mono" id="wbPockets">Rp 0</strong>
+                </div>
+                <div class="wb-item">
+                  <span>Poin Reward</span>
+                  <strong class="mono" id="wbPoints">1.250 pts</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-header">
+              <h3 class="section-title">Kartu &amp; Rekening Bank</h3>
+              <button class="link-btn" id="btnAddCard">+ Tambah</button>
+            </div>
+            <div id="walletCardsList"></div>
+
+            <div class="section-header" style="margin-top:18px;">
+              <h3 class="section-title">Kantong Target</h3>
+              <button class="link-btn" id="btnAddPocket">+ Buat Kantong</button>
+            </div>
+            <div id="walletPocketsList"></div>
+
+            <div class="section-header" style="margin-top:18px;">
+              <h3 class="section-title">Voucher Aktif</h3>
+            </div>
+            <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="menu-ico" style="flex-shrink:0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; font-size:12.5px;">Potongan QRIS Rp 5.000</div>
+                  <div style="font-size:11px; color:var(--text-muted);">Min. transaksi Rp 25.000</div>
+                </div>
+              </div>
+              <button class="btn-ghost-sm" style="color:var(--primary-mid);" data-switch="qr">Pakai</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. PROFIL -->
+        <section class="tab-view" id="tab-profil">
+          <div class="profile-hero">
+            <div class="avatar-lg" id="profileAvatar">MT</div>
+            <div>
+              <h2 style="font-size:17px; font-weight:800;" id="profileName">Malik Thohir</h2>
+              <div class="mono" style="font-size:12px; opacity:0.85;" id="profilePhone">0812-3456-7890</div>
+              <div class="verified-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Akun Terverifikasi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Keamanan &amp; Tampilan</h3>
+            </div>
+            <div class="menu-list">
+              <button class="menu-row" id="btnChangePin">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+                  <span>Ubah PIN Transaksi</span>
+                </span>
+                <span style="color:var(--text-muted); font-size:12px;">6 Digit ›</span>
+              </button>
+              <button class="menu-row" id="btnToggleBio">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg></span>
+                  <span>Kunci Biometrik</span>
+                </span>
+                <span class="switch on" id="switchBio"></span>
+              </button>
+              <button class="menu-row" id="btnToggleDarkMenu">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+                  <span>Mode Gelap</span>
+                </span>
+                <span class="switch" id="switchDark"></span>
+              </button>
+            </div>
+
+            <div class="section-header">
+              <h3 class="section-title">Pengaturan Akun</h3>
+            </div>
+            <div class="menu-list">
+              <button class="menu-row" id="btnInstallFromProfile">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/><path d="M12 7v5"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg></span>
+                  <span>Pasang di Layar Utama HP</span>
+                </span>
+                <span style="color:var(--primary-mid); font-size:12px; font-weight:700;">PWA ›</span>
+              </button>
+              <button class="menu-row" id="btnEditProfile">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                  <span>Edit Nama &amp; Nomor HP</span>
+                </span>
+                <span style="color:var(--text-muted);">›</span>
+              </button>
+              <button class="menu-row" id="btnLimitInfo">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                  <span>Limit Saldo &amp; Transaksi</span>
+                </span>
+                <span style="color:var(--text-muted); font-size:12px;">Rp 20 Jt ›</span>
+              </button>
+              <button class="menu-row" id="btnHelpCenter">
+                <span class="menu-left">
+                  <span class="menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                  <span>Pusat Bantuan</span>
+                </span>
+                <span style="color:var(--text-muted);">›</span>
+              </button>
+              <button class="menu-row" id="btnResetDemo">
+                <span class="menu-left">
+                  <span class="menu-ico danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>
+                  <span style="color:var(--danger);">Reset Data Simulasi</span>
+                </span>
+                <span style="color:var(--danger);">›</span>
+              </button>
+            </div>
+
+            <div style="text-align:center; font-size:11px; color:var(--text-muted); margin-top:8px;">
+              Dana Kaget Mobile • v1.1
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Navigasi Utama">
+        <button class="nav-item active" data-tab="beranda">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-item" data-tab="aktivitas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Aktivitas</span>
+        </button>
+        <div class="nav-qr-wrap nav-item" data-tab="qr">
+          <button class="nav-qr-btn" type="button" aria-label="Buka QR">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M17 17h4v4h-4z"/><path d="M21 14h-1"/><path d="M14 21v-1"/></svg>
+          </button>
+          <span class="nav-qr-label">QR</span>
+        </div>
+        <button class="nav-item" data-tab="dompet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          <span>Dompet</span>
+        </button>
+        <button class="nav-item" data-tab="profil">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profil</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Sheet Modal -->
+      <div class="modal-backdrop" id="modalBackdrop">
+        <div class="modal-sheet" id="modalSheet">
+          <div class="modal-handle"></div>
+          <div class="modal-header">
+            <h3 id="modalTitle">Modal</h3>
+            <button class="close-btn" id="modalCloseBtn" aria-label="Tutup">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div id="modalBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
