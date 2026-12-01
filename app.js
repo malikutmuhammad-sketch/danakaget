@@ -126,14 +126,6 @@
     return `${hh}:${mm} WIB`;
   }
 
-  function updateDeviceClock() {
-    const now = new Date();
-    const hh = String(now.getHours()).padStart(2, "0");
-    const mm = String(now.getMinutes()).padStart(2, "0");
-    const el = $("#deviceClock");
-    if (el) el.textContent = `${hh}:${mm}`;
-  }
-
   function genTxId() {
     return "TRX-" + Math.floor(10000 + Math.random() * 89999);
   }
@@ -1049,6 +1041,7 @@
     $("#btnToggleDarkMenu").addEventListener("click", toggleDark);
 
     $("#btnNotif").addEventListener("click", openNotificationsModal);
+    $("#btnRefreshApp").addEventListener("click", () => refreshApp(false));
     $("#btnInstallApp").addEventListener("click", openInstallAppModal);
     $("#btnInstallFromProfile").addEventListener("click", openInstallAppModal);
     $("#btnAllServices").addEventListener("click", () => showToast("Semua layanan aktif dan siap digunakan"));
@@ -1162,7 +1155,89 @@
       if (timerEl) timerEl.textContent = `${m}:${s}`;
     }, 1000);
 
-    setInterval(updateDeviceClock, 15000);
+    setupPullToRefresh();
+  }
+
+  let isRefreshing = false;
+  function refreshApp(fromPull = false) {
+    if (isRefreshing) return;
+    isRefreshing = true;
+
+    const btn = $("#btnRefreshApp");
+    const ptr = $("#ptrIndicator");
+    const ptrText = $("#ptrText");
+    if (btn) btn.classList.add("spinning");
+    if (fromPull && ptr) {
+      ptr.style.height = "42px";
+      ptr.classList.add("visible", "refreshing");
+      if (ptrText) ptrText.textContent = "Memperbarui data...";
+    }
+
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      navigator.serviceWorker.getRegistration().then((reg) => reg?.update()).catch(() => {});
+    }
+
+    setTimeout(() => {
+      state = loadState();
+      renderAll();
+      drawMyQrCode();
+
+      if (btn) btn.classList.remove("spinning");
+      if (ptr) {
+        ptr.classList.remove("refreshing", "visible");
+        ptr.style.height = "0";
+      }
+      isRefreshing = false;
+      showToast("Data & tampilan diperbarui");
+    }, 520);
+  }
+
+  function setupPullToRefresh() {
+    const scroller = $("#mainScroll");
+    const ptr = $("#ptrIndicator");
+    const ptrText = $("#ptrText");
+    if (!scroller || !ptr) return;
+
+    let startY = 0;
+    let pulling = false;
+    let pullDist = 0;
+
+    scroller.addEventListener("touchstart", (e) => {
+      if (scroller.scrollTop <= 0 && !isRefreshing) {
+        startY = e.touches[0].clientY;
+        pulling = true;
+        pullDist = 0;
+      }
+    }, { passive: true });
+
+    scroller.addEventListener("touchmove", (e) => {
+      if (!pulling || isRefreshing) return;
+      const dy = e.touches[0].clientY - startY;
+      if (dy > 0 && scroller.scrollTop <= 0) {
+        pullDist = Math.min(72, dy * 0.45);
+        ptr.style.height = `${pullDist}px`;
+        ptr.classList.add("visible");
+        if (ptrText) {
+          ptrText.textContent = pullDist >= 46 ? "Lepaskan untuk muat ulang" : "Tarik untuk muat ulang";
+        }
+      } else {
+        pulling = false;
+        ptr.style.height = "0";
+        ptr.classList.remove("visible");
+      }
+    }, { passive: true });
+
+    scroller.addEventListener("touchend", () => {
+      if (!pulling) return;
+      pulling = false;
+      if (pullDist >= 46) {
+        refreshApp(true);
+      } else {
+        ptr.style.height = "0";
+        ptr.classList.remove("visible");
+      }
+      pullDist = 0;
+    });
   }
 
   function openInstallAppModal() {
@@ -1220,7 +1295,6 @@
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
-  updateDeviceClock();
   renderAll();
   bindEvents();
 })();

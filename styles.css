@@ -120,35 +120,13 @@ body.dark .app-stage {
     border-radius: 0;
     box-shadow: none;
   }
-  .device-strip {
-    display: none;
-  }
-}
-
-/* Simulated Mobile Status Strip */
-.device-strip {
-  background: var(--primary-dark);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 8px 20px 2px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.device-indicators {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 /* Top Brand Bar */
 .status-bar {
   background: var(--primary-dark);
   color: #ffffff;
-  padding: 8px 18px 12px;
+  padding: 14px 18px 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -212,6 +190,38 @@ body.dark .app-stage {
 
 .icon-btn:active {
   transform: scale(0.92);
+}
+
+.icon-btn.spinning svg {
+  animation: ptrSpin 0.7s linear infinite;
+}
+
+.ptr-indicator {
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--primary-mid);
+  background: var(--bg);
+  transition: height 0.18s ease, opacity 0.18s ease;
+  opacity: 0;
+}
+
+.ptr-indicator.visible {
+  opacity: 1;
+}
+
+.ptr-indicator.refreshing .ptr-spinner {
+  animation: ptrSpin 0.7s linear infinite;
+}
+
+@keyframes ptrSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .notif-dot {

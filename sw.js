@@ -1,4 +1,4 @@
-const CACHE_NAME = "dana-kaget-v2";
+const CACHE_NAME = "dana-kaget-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,17 +26,14 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((resp) => {
+    fetch(event.request)
+      .then((resp) => {
+        if (resp.ok && event.request.url.startsWith(self.location.origin)) {
           const clone = resp.clone();
-          if (resp.ok && event.request.url.startsWith(self.location.origin)) {
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return resp;
-        })
-        .catch(() => caches.match("./index.html"));
-    })
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html")))
   );
 });

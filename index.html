@@ -17,52 +17,49 @@
 <body>
   <div class="app-stage">
     <div class="phone-shell" id="appShell">
-      <!-- Mobile Status Strip -->
-      <div class="device-strip">
-        <span id="deviceClock">10:30</span>
-        <div class="device-indicators">
-          <svg width="13" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="1" y="7" width="2.5" height="4" rx="0.8"/><rect x="5" y="5" width="2.5" height="6" rx="0.8"/><rect x="9" y="3" width="2.5" height="8" rx="0.8"/><rect x="13" y="1" width="2.5" height="10" rx="0.8"/></svg>
-          <svg width="13" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.7 5.7 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
-          <svg width="18" height="11" viewBox="0 0 22 12" fill="none"><rect x="1" y="1.5" width="17" height="9" rx="2.2" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3.5" width="12" height="5" rx="1" fill="currentColor"/><path d="M19.5 4.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-
-      <!-- Top Brand Bar -->
-      <header class="status-bar">
-        <div class="brand-row">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="5" width="18" height="14" rx="4" stroke="#F4B740" stroke-width="2"/>
-              <path d="M4 7l8 6 8-6" stroke="#F4B740" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="12" cy="13" r="2.2" fill="#F4B740"/>
-            </svg>
-          </div>
-          <div class="brand-text-wrap">
-            <span class="brand-title">Dana Kaget</span>
-            <span class="brand-sub">Dompet &amp; Transaksi</span>
-          </div>
-        </div>
-        <div class="header-actions">
-          <button class="icon-btn" id="btnInstallApp" title="Pasang di HP" aria-label="Pasang di HP">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/><path d="M12 7v5"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg>
-          </button>
-          <button class="icon-btn" id="btnToggleTheme" title="Ubah Tema" aria-label="Ubah Tema">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="icon-btn" id="btnNotif" title="Notifikasi" aria-label="Notifikasi">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot" id="notifDot"></span>
-          </button>
-        </div>
-      </header>
-
       <!-- Toast -->
       <div class="toast" id="toast"></div>
 
       <!-- Main Scroll Area -->
       <main class="main-content" id="mainScroll">
+        <div class="ptr-indicator" id="ptrIndicator" aria-hidden="true">
+          <svg class="ptr-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span id="ptrText">Tarik untuk muat ulang</span>
+        </div>
         <!-- 1. BERANDA -->
         <section class="tab-view active" id="tab-beranda">
+          <!-- Top Brand Bar (Khusus Beranda / Dashboard) -->
+          <header class="status-bar">
+            <div class="brand-row">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="14" rx="4" stroke="#F4B740" stroke-width="2"/>
+                  <path d="M4 7l8 6 8-6" stroke="#F4B740" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="13" r="2.2" fill="#F4B740"/>
+                </svg>
+              </div>
+              <div class="brand-text-wrap">
+                <span class="brand-title">Dana Kaget</span>
+                <span class="brand-sub">Dompet &amp; Transaksi</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" id="btnRefreshApp" title="Muat Ulang" aria-label="Muat Ulang">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              </button>
+              <button class="icon-btn" id="btnInstallApp" title="Pasang di HP" aria-label="Pasang di HP">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/><path d="M12 7v5"/><path d="M9.5 10.5L12 13l2.5-2.5"/></svg>
+              </button>
+              <button class="icon-btn" id="btnToggleTheme" title="Ubah Tema" aria-label="Ubah Tema">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <button class="icon-btn" id="btnNotif" title="Notifikasi" aria-label="Notifikasi">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span class="notif-dot" id="notifDot"></span>
+              </button>
+            </div>
+          </header>
+
           <div class="hero-header">
             <div class="balance-card">
               <svg class="card-guilloche" viewBox="0 0 160 160" fill="none">
